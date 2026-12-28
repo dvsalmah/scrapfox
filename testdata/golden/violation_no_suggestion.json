@@ -1,0 +1,29 @@
+{
+  "schema_version": "1",
+  "tool_version": "0.1.0",
+  "target": "testdata/fixture-react",
+  "score": null,
+  "score_breakdown": null,
+  "tokens": {
+    "threshold": 2.3,
+    "violations": [
+      {
+        "file": "src/components/Banner.tsx",
+        "line": 3,
+        "column": 9,
+        "kind": "color",
+        "value": "#ff5a1f",
+        "suggestion": null
+      }
+    ]
+  },
+  "assets": null,
+  "summary": {
+    "token_violations": 1,
+    "unused_files": 0,
+    "possibly_unused_files": 0,
+    "oversized_files": 0,
+    "reclaimable_bytes": 0
+  },
+  "warnings": []
+}

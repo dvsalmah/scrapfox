@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "tool_version": "0.1.0",
+  "target": "testdata/fixture-react",
+  "score": null,
+  "score_breakdown": null,
+  "tokens": null,
+  "assets": {
+    "dir": "testdata/fixture-react/public",
+    "max_size": 204800,
+    "unused": [
+      {
+        "path": "public/img/hero-old.png",
+        "bytes": 480000,
+        "reason": "no static reference"
+      }
+    ],
+    "possibly_unused": [],
+    "oversized": [
+      {
+        "path": "public/img/banner.jpg",
+        "bytes": 310000,
+        "reason": "size exceeds max-size"
+      }
+    ],
+    "pruned": null
+  },
+  "summary": {
+    "token_violations": 0,
+    "unused_files": 1,
+    "possibly_unused_files": 0,
+    "oversized_files": 1,
+    "reclaimable_bytes": 790000
+  },
+  "warnings": []
+}

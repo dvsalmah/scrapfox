@@ -1,0 +1,38 @@
+{
+  "schema_version": "1",
+  "tool_version": "0.1.0",
+  "target": "testdata/fixture-react",
+  "score": null,
+  "score_breakdown": null,
+  "tokens": {
+    "threshold": 2.3,
+    "violations": [
+      {
+        "file": "src/components/Button.tsx",
+        "line": 12,
+        "column": 18,
+        "kind": "color",
+        "value": "#3b82f6",
+        "suggestion": {
+          "token": "--color-primary",
+          "token_value": "#2563eb",
+          "delta_e": 1.9,
+          "equivalent": {
+            "source": "tailwind-v3",
+            "name": "blue-500",
+            "value": "#3b82f6"
+          }
+        }
+      }
+    ]
+  },
+  "assets": null,
+  "summary": {
+    "token_violations": 1,
+    "unused_files": 0,
+    "possibly_unused_files": 0,
+    "oversized_files": 0,
+    "reclaimable_bytes": 0
+  },
+  "warnings": []
+}
