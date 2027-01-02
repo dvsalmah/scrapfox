@@ -4,8 +4,13 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/dvsalmah/scrapfox/internal/assets"
+	"github.com/dvsalmah/scrapfox/internal/model"
+	"github.com/dvsalmah/scrapfox/internal/report"
 	"github.com/spf13/cobra"
 )
+
+const toolVersion = "0.1.0-dev"
 
 func main() {
 	rootCmd := &cobra.Command{
@@ -61,8 +66,9 @@ func main() {
 		&cobra.Command{
 			Use:   "assets [path]",
 			Short: "Deteksi aset unused dan oversized",
+			Args:  cobra.MaximumNArgs(1),
 			Run: func(cmd *cobra.Command, args []string) {
-				fmt.Println("scrapfox assets: belum diimplementasikan")
+				os.Exit(runAssets(cmd, args))
 			},
 		},
 		trashCmd,
@@ -71,4 +77,60 @@ func main() {
 	if err := rootCmd.Execute(); err != nil {
 		os.Exit(2)
 	}
+}
+
+func runAssets(cmd *cobra.Command, args []string) int {
+	target := "."
+	if len(args) > 0 {
+		target = args[0]
+	}
+
+	jsonOut, _ := cmd.Flags().GetBool("json")
+	noColor, _ := cmd.Flags().GetBool("no-color")
+	ignorePatterns, _ := cmd.Flags().GetStringArray("ignore")
+	maxSizeRaw, _ := cmd.Flags().GetString("max-size")
+
+	maxSize, err := assets.ParseSize(maxSizeRaw)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "error: --max-size tidak valid: %v\n", err)
+		return 2
+	}
+
+	scanRes, err := assets.Scan(target, assets.Options{
+		Ignore:  ignorePatterns,
+		MaxSize: maxSize,
+	})
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "error: %v\n", err)
+		return 2
+	}
+
+	res := &model.ScanResult{
+		SchemaVersion: model.SchemaVersion,
+		ToolVersion:   toolVersion,
+		Target:        target,
+		Score:         nil,
+		Breakdown:     nil,
+		Tokens:        nil,
+		Assets:        scanRes.Report,
+		Summary:       scanRes.Summary,
+		Warnings:      scanRes.Warnings,
+	}
+
+	if jsonOut {
+		if err := report.WriteJSON(os.Stdout, res); err != nil {
+			fmt.Fprintf(os.Stderr, "error: %v\n", err)
+			return 2
+		}
+	} else {
+		if err := report.WriteText(os.Stdout, res, noColor); err != nil {
+			fmt.Fprintf(os.Stderr, "error: %v\n", err)
+			return 2
+		}
+	}
+
+	if scanRes.Summary.UnusedFiles > 0 || scanRes.Summary.PossiblyUnused > 0 || scanRes.Summary.OversizedFiles > 0 {
+		return 1
+	}
+	return 0
 }
